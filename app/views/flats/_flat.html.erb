@@ -1,27 +1,24 @@
-<div id="<%= dom_id flat %>">
-  <div>
-    <strong>Name:</strong>
-    <%= flat.name %>
+<div class="card">
+  <div class="card-body">
+    <h2 class="card-title"><%= flat.name %></h2>
+    <p class="card-address"><%= flat.address %></p>
+
+    <p class="card-description">
+      <%= truncate(flat.description, length: 120) %>
+    </p>
+
+    <div class="card-info">
+      <span>👥 <%= flat.number_of_guests %></span>
+      <span>💶 <%= flat.price_per_night %> / night</span>
+    </div>
   </div>
 
-  <div>
-    <strong>Address:</strong>
-    <%= flat.address %>
+  <div class="card-actions">
+    <%= link_to "View", flat, class: "btn-secondary" %>
+    <%= link_to "Edit", edit_flat_path(flat), class: "btn-light" %>
+    <%= button_to "Delete", flat,
+          method: :delete,
+          data: { turbo_confirm: "Are you sure?" },
+          class: "btn-danger" %>
   </div>
-
-  <div>
-    <strong>Description:</strong>
-    <%= flat.description %>
-  </div>
-
-  <div>
-    <strong>Price per night:</strong>
-    <%= flat.price_per_night %>
-  </div>
-
-  <div>
-    <strong>Nulber of guests:</strong>
-    <%= flat.nulber_of_guests %>
-  </div>
-
 </div>

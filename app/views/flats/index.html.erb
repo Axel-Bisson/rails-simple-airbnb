@@ -1,16 +1,9 @@
-<p style="color: green"><%= notice %></p>
-
 <% content_for :title, "Flats" %>
 
-<h1>Flats</h1>
+<h1 class="page-title">All Flats</h1>
 
-<div id="flats">
+<div class="cards-grid">
   <% @flats.each do |flat| %>
     <%= render flat %>
-    <p>
-      <%= link_to "Show this flat", flat %>
-    </p>
   <% end %>
 </div>
-
-<%= link_to "New flat", new_flat_path %>

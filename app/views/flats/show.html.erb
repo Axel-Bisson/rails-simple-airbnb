@@ -1,10 +1,66 @@
-<p style="color: green"><%= notice %></p>
+<% content_for :title, @flat.name %>
 
-<%= render @flat %>
+<!-- HERO IMAGE -->
+<div class="flat-hero"
+     style="background-image: url('<%= @flat.image_url.presence || "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688" %>')">
+</div>
 
-<div>
-  <%= link_to "Edit this flat", edit_flat_path(@flat) %> |
-  <%= link_to "Back to flats", flats_path %>
+<!-- CONTENT -->
+<div class="flat-show-container">
 
-  <%= button_to "Destroy this flat", @flat, method: :delete %>
+  <!-- TITLE + ACTIONS -->
+  <div class="flat-header">
+    <div>
+      <h1 class="flat-title"><%= @flat.name %></h1>
+      <p class="flat-address"><%= @flat.address %></p>
+    </div>
+
+    <div class="flat-show-buttons">
+      <%= link_to "Edit", edit_flat_path(@flat), class: "btn-primary" %>
+      <%= link_to "Back to all", flats_path, class: "btn-light" %>
+      <%= button_to "Delete", @flat,
+            method: :delete,
+            data: { turbo_confirm: "Are you sure?" },
+            class: "btn-danger" %>
+    </div>
+  </div>
+
+  <!-- DETAILS -->
+  <div class="flat-details">
+    <div class="flat-section">
+      <h2>Description</h2>
+      <p><%= @flat.description %></p>
+    </div>
+
+    <div class="flat-section flat-stats">
+      <div>
+        <strong>Price per night:</strong>
+        <span class="flat-price"><%= @flat.price_per_night %> €</span>
+      </div>
+      <div>
+        <strong>Number of guests:</strong>
+        <span><%= @flat.number_of_guests %></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOOKING -->
+  <div class="booking-card">
+    <h3>Book this flat</h3>
+
+    <%= form_with(model: [@flat, Booking.new]) do |form| %>
+      <div class="form-group">
+        <%= form.label :start_date %>
+        <%= form.date_field :start_date %>
+      </div>
+
+      <div class="form-group">
+        <%= form.label :end_date %>
+        <%= form.date_field :end_date %>
+      </div>
+
+      <%= form.submit "Reserve now", class: "btn-primary" %>
+    <% end %>
+  </div>
+
 </div>

@@ -24,7 +24,21 @@
     <%= javascript_importmap_tags %>
   </head>
 
-  <body>
+ <body>
+  <nav class="navbar">
+    <div class="container nav-content">
+      <%= link_to flats_path, class: "logo" do %>
+        🏠 Simple Airbnb
+      <% end %>
+
+      <div>
+        <%= link_to "Add Flat", new_flat_path, class: "btn-primary" %>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
     <%= yield %>
-  </body>
+  </main>
+</body>
 </html>

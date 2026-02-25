@@ -65,6 +65,6 @@ class FlatsController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def flat_params
-      params.expect(flat: [ :name, :address, :description, :price_per_night, :nulber_of_guests ])
+      params.expect(flat: [ :name, :address, :description, :price_per_night, :number_of_guests, :image_url ])
     end
 end
